@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>随机过程 公式速查表 · 刘次华 第五版</title>
+<style>
+  :root{
+    --ink:#1c1f23; --sub:#5a6270; --line:#e2e6ec; --card:#fafbfc;
+    --brand:#2a5caa; --must:#a8322a; --know:#1d6b58; --trap:#8a5200;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:36px 28px 60px;
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+    color:var(--ink); background:#fff; font-size:14px; line-height:1.7;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+  header{border-bottom:2px solid var(--brand);padding-bottom:16px;margin-bottom:8px}
+  h1{font-size:22px;font-weight:600;margin:0 0 6px}
+  .meta{color:var(--sub);font-size:12.5px}
+  .meta b{color:var(--ink);font-weight:500}
+
+  .hint{
+    background:var(--card);border-left:3px solid var(--brand);
+    padding:10px 14px;margin:18px 0 26px;font-size:13px;color:var(--sub);
+  }
+  .hint b{color:var(--ink);font-weight:500}
+
+  nav{margin:0 0 30px;font-size:13px;line-height:2.2}
+  nav a{
+    display:inline-block;margin-right:14px;color:var(--brand);
+    text-decoration:none;border-bottom:1px dotted #b9c6dc;
+  }
+  nav a span{color:var(--sub);font-size:12px}
+
+  section{margin:0 0 34px;page-break-inside:auto}
+  h2{
+    font-size:16px;font-weight:600;margin:0 0 4px;
+    padding-bottom:7px;border-bottom:1px solid var(--line);
+  }
+  h2 em{
+    font-style:normal;color:var(--brand);font-weight:600;
+    margin-right:8px;font-variant-numeric:tabular-nums;
+  }
+  h2 small{float:right;color:var(--sub);font-weight:400;font-size:12px;line-height:28px}
+  .note{color:var(--sub);font-size:12.5px;margin:8px 0 14px}
+
+  .row{
+    display:grid;grid-template-columns:56px 1fr;gap:10px;
+    padding:9px 0;border-bottom:1px solid #f0f2f5;
+    page-break-inside:avoid;
+  }
+  .row:last-child{border-bottom:none}
+  .id{color:#9aa3b0;font-size:11.5px;font-variant-numeric:tabular-nums;padding-top:4px}
+  .body .name{font-size:13px;font-weight:500;display:block;margin-bottom:2px}
+  .body .f{
+    font-family:"Cambria Math","Times New Roman",Georgia,serif;
+    font-size:15px;line-height:1.9;color:#111;
+  }
+  .body .f i{font-style:italic}
+  .body .rm{font-style:normal;font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:12px;color:var(--sub)}
+  .body .why{font-size:12.5px;color:var(--sub);margin-top:3px}
+
+  .tag{
+    display:inline-block;font-size:10.5px;line-height:1.5;
+    padding:0 6px;border-radius:3px;margin-left:6px;
+    vertical-align:2px;font-style:normal;font-family:"Segoe UI","Microsoft YaHei",sans-serif;
+  }
+  .t-must{color:var(--must);background:#fdf0ee;border:1px solid #f3d3ce}
+  .t-know{color:var(--know);background:#eef7f4;border:1px solid #cfe7e0}
+  .t-trap{color:var(--trap);background:#fdf6e8;border:1px solid #f0e0bd}
+
+  .formula-box{
+    background:#f5f7fa;border:1px solid var(--line);border-radius:6px;
+    padding:10px 14px;margin:10px 0;font-size:12.5px;color:var(--sub);
+  }
+  .formula-box b{color:var(--ink);font-weight:500}
+
+  .dist-wrap{overflow-x:auto;margin:12px 0 8px}
+  .dist{width:100%;border-collapse:collapse;font-size:11.8px;table-layout:fixed}
+  .dist th{
+    text-align:left;font-weight:500;padding:7px 8px;
+    border-bottom:1.5px solid #cfd6e0;background:#f5f7fa;
+    font-size:11px;color:var(--sub);
+  }
+  .dist td{padding:7px 8px;border-bottom:1px solid #f0f2f5;vertical-align:middle;word-break:break-word}
+  .dist td.fm{font-family:"Cambria Math","Times New Roman",Georgia,serif;font-size:12.8px;line-height:1.75}
+  .dist td.fm i{font-style:italic}
+  .dist tr.supp td{background:#fdfbf4}
+  .dist .nm{font-weight:500}
+  .dist .mk{font-size:10px;color:var(--brand);margin-left:4px}
+
+  footer{
+    margin-top:40px;padding-top:14px;border-top:1px solid var(--line);
+    color:#9aa3b0;font-size:11.5px;
+  }
+
+  @media print{
+    body{padding:0;font-size:11.5px}
+    .wrap{max-width:none}
+    nav{display:none}
+    section{page-break-inside:auto;margin-bottom:22px}
+    h2{page-break-after:avoid}
+    .row{padding:5px 0}
+    .body .f{font-size:13px;line-height:1.7}
+    @page{margin:14mm 12mm}
+  }
+</style>
+</head>
+<body><nav style="padding:15px;background:#eaf0e8"><a href="随机过程公式速查表.html">← 返回学习版公式与符号</a><span style="margin-left:20px">原网页公式资料</span></nav>
+<div class="wrap">
+
+<header>
+  <h1>随机过程 · 公式速查表</h1>
+  <div class="meta">
+    依据 <b>刘次华《随机过程》第五版</b>（华中科技大学出版社，2014 年 8 月第 5 版）整理 ·
+    全书 8 章正文 189 页 · 公式 <b>79 条</b>（必背 44 条）+ 常用分布 <b>11 个</b> ·
+    记号遵循原书：均值 <b>m<sub>X</sub>(t)</b>、方差 <b>D<sub>X</sub>(t)</b>、相关 <b>R<sub>X</sub>(s,t)</b>、协方差 <b>B<sub>X</sub>(s,t)</b>
+  </div>
+</header>
+
+<div class="hint">
+  <b>怎么用：</b>带 <span class="tag t-must">必背</span> 的是考试直接套的结论式；
+  <span class="tag t-know">理解</span> 的只需知道条件与适用场合；
+  <span class="tag t-trap">易错</span> 是历年最容易写错的那一步。
+  页码为原书印刷页码，翻书对照用。
+</div>
+
+<nav>
+  <a href="#dist">常用分布表 <span>表1-1</span></a>
+  <a href="#c1">第1章 预备知识 <span>p.1</span></a>
+  <a href="#c2">第2章 概念与基本类型 <span>p.14</span></a>
+  <a href="#c3">第3章 泊松过程 <span>p.26</span></a>
+  <a href="#c4">第4章 马尔可夫链 <span>p.41</span></a>
+  <a href="#c5">第5章 连续时间马氏链 <span>p.71</span></a>
+  <a href="#c6">第6章 平稳随机过程 <span>p.86</span></a>
+  <a href="#c7">第7章 谱分析 <span>p.108</span></a>
+  <a href="#c8">第8章 时间序列 <span>p.131</span></a>
+</nav>
+
+<section id="dist">
+  <h2><em>表 1-1</em>常用分布一览<small>原书 p.3</small></h2>
+  <p class="note">原书把这张表放在第 1 章开头，就是当作工具表用的。前三行是离散型、后四行是连续型，整张背下来性价比最高——特征函数那一列尤其省事，独立和的分布直接相乘就能得。</p>
+
+  <div class="dist-wrap">
+  <table class="dist">
+    <colgroup>
+      <col style="width:15%"><col style="width:9%"><col style="width:33%">
+      <col style="width:19%"><col style="width:24%">
+    </colgroup>
+    <thead>
+      <tr>
+        <th>分布</th><th>记号</th><th>分布律 / 概率密度</th><th>期望 E　方差 D</th><th>特征函数</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="nm">0-1 分布</td><td>B(1,<i>p</i>)</td>
+        <td class="fm"><i>P</i>(<i>X</i>=1)=<i>p</i>，&nbsp;<i>P</i>(<i>X</i>=0)=<i>q</i>，&nbsp;<i>p</i>+<i>q</i>=1</td>
+        <td class="fm">E = <i>p</i><br>D = <i>pq</i></td>
+        <td class="fm"><i>q</i>+<i>pe</i><sup><i>it</i></sup></td>
+      </tr>
+      <tr>
+        <td class="nm">二项分布</td><td>B(<i>n</i>,<i>p</i>)</td>
+        <td class="fm"><i>P</i>(<i>X</i>=<i>k</i>)=C<sub><i>n</i></sub><sup><i>k</i></sup><i>p</i><sup><i>k</i></sup><i>q</i><sup><i>n</i>−<i>k</i></sup>，&nbsp;<i>k</i>=0,1,…,<i>n</i></td>
+        <td class="fm">E = <i>np</i><br>D = <i>npq</i></td>
+        <td class="fm">(<i>q</i>+<i>pe</i><sup><i>it</i></sup>)<sup><i>n</i></sup></td>
+      </tr>
+      <tr>
+        <td class="nm">泊松分布</td><td>P(<i>λ</i>)</td>
+        <td class="fm"><i>P</i>(<i>X</i>=<i>k</i>)=<i>λ</i><sup><i>k</i></sup><i>e</i><sup>−<i>λ</i></sup>/<i>k</i>!，&nbsp;<i>k</i>=0,1,…</td>
+        <td class="fm">E = <i>λ</i><br>D = <i>λ</i></td>
+        <td class="fm"><i>e</i><sup><i>λ</i>(<i>e</i><sup><i>it</i></sup>−1)</sup></td>
+      </tr>
+      <tr>
+        <td class="nm">几何分布</td><td>G(<i>p</i>)</td>
+        <td class="fm"><i>P</i>(<i>X</i>=<i>k</i>)=<i>pq</i><sup><i>k</i>−1</sup>，&nbsp;<i>k</i>=1,2,…</td>
+        <td class="fm">E = 1/<i>p</i><br>D = <i>q</i>/<i>p</i><sup>2</sup></td>
+        <td class="fm"><i>pe</i><sup><i>it</i></sup>/(1−<i>qe</i><sup><i>it</i></sup>)</td>
+      </tr>
+      <tr>
+        <td class="nm">均匀分布</td><td>U(<i>a</i>,<i>b</i>)</td>
+        <td class="fm"><i>f</i>(<i>x</i>)=1/(<i>b</i>−<i>a</i>)，&nbsp;<i>a</i>&lt;<i>x</i>&lt;<i>b</i>；其余为 0</td>
+        <td class="fm">E = (<i>a</i>+<i>b</i>)/2<br>D = (<i>b</i>−<i>a</i>)<sup>2</sup>/12</td>
+        <td class="fm">(<i>e</i><sup><i>ibt</i></sup>−<i>e</i><sup><i>iat</i></sup>)<br>/(<i>i</i>(<i>b</i>−<i>a</i>)<i>t</i>)</td>
+      </tr>
+      <tr>
+        <td class="nm">正态分布</td><td>N(<i>μ</i>,<i>σ</i><sup>2</sup>)</td>
+        <td class="fm"><i>f</i>(<i>x</i>)=<i>e</i><sup>−(<i>x</i>−<i>μ</i>)<sup>2</sup>/(2<i>σ</i><sup>2</sup>)</sup>&nbsp;/&nbsp;(√(2π)·<i>σ</i>)</td>
+        <td class="fm">E = <i>μ</i><br>D = <i>σ</i><sup>2</sup></td>
+        <td class="fm"><i>e</i><sup><i>iμt</i>−<i>σ</i><sup>2</sup><i>t</i><sup>2</sup>/2</sup></td>
+      </tr>
+      <tr>
+        <td class="nm">指数分布</td><td>Exp(<i>λ</i>)</td>
+        <td class="fm"><i>f</i>(<i>x</i>)=<i>λe</i><sup>−<i>λx</i></sup>，&nbsp;<i>x</i> ≥ 0；其余为 0</td>
+        <td class="fm">E = 1/<i>λ</i><br>D = 1/<i>λ</i><sup>2</sup></td>
+        <td class="fm">(1−<i>it</i>/<i>λ</i>)<sup>−1</sup></td>
+      </tr>
+      <tr class="supp">
+        <td class="nm">伽马 / 爱尔兰<span class="mk">补</span></td><td>Γ(<i>n</i>,<i>λ</i>)</td>
+        <td class="fm"><i>f</i>(<i>x</i>)=<i>λe</i><sup>−<i>λx</i></sup>(<i>λx</i>)<sup><i>n</i>−1</sup>/(<i>n</i>−1)!，&nbsp;<i>x</i> ≥ 0</td>
+        <td class="fm">E = <i>n</i>/<i>λ</i><br>D = <i>n</i>/<i>λ</i><sup>2</sup></td>
+        <td class="fm">(1−<i>it</i>/<i>λ</i>)<sup>−<i>n</i></sup></td>
+      </tr>
+      <tr class="supp">
+        <td class="nm">负二项分布<span class="mk">补</span></td><td>NB(<i>r</i>,<i>p</i>)</td>
+        <td class="fm"><i>P</i>(<i>X</i>=<i>k</i>)=C<sub><i>k</i>−1</sub><sup><i>r</i>−1</sup><i>p</i><sup><i>r</i></sup><i>q</i><sup><i>k</i>−<i>r</i></sup>，&nbsp;<i>k</i>=<i>r</i>,<i>r</i>+1,…</td>
+        <td class="fm">E = <i>r</i>/<i>p</i><br>D = <i>rq</i>/<i>p</i><sup>2</sup></td>
+        <td class="fm">(<i>pe</i><sup><i>it</i></sup>)<sup><i>r</i></sup><br>/(1−<i>qe</i><sup><i>it</i></sup>)<sup><i>r</i></sup></td>
+      </tr>
+      <tr class="supp">
+        <td class="nm">卡方分布<span class="mk">补</span></td><td><i>χ</i><sup>2</sup>(<i>n</i>)</td>
+        <td class="fm">即 Γ(<i>n</i>/2, 1/2)，是 <i>n</i> 个独立 N(0,1) 的平方和</td>
+        <td class="fm">E = <i>n</i><br>D = 2<i>n</i></td>
+        <td class="fm">(1−2<i>it</i>)<sup>−<i>n</i>/2</sup></td>
+      </tr>
+      <tr class="supp">
+        <td class="nm">瑞利分布<span class="mk">补</span></td><td>R(<i>σ</i>)</td>
+        <td class="fm"><i>f</i>(<i>x</i>)=(<i>x</i>/<i>σ</i><sup>2</sup>)<i>e</i><sup>−<i>x</i><sup>2</sup>/(2<i>σ</i><sup>2</sup>)</sup>，&nbsp;<i>x</i> ≥ 0</td>
+        <td class="fm">E = <i>σ</i>√(π/2)<br>D = (2−π/2)<i>σ</i><sup>2</sup></td>
+        <td class="fm">—</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p class="note" style="margin-top:6px">
+    淡黄底的四行是补充：原书表 1-1 没列，但第 3 章（爱尔兰）、第 6/7 章（卡方、瑞利，见于窄带过程与正态过程讨论）会碰到。
+  </p>
+
+  <div class="formula-box">
+    <b>三条记忆线索（比死记快）：</b><br>
+    ① <b>「等第 n 次」家族</b>：几何 → 负二项 → 指数 → 伽马/爱尔兰，全是「等到第 n 次才凑够」，期望都等于 n × 单次平均。<br>
+    ② <b>指数 ↔ 伽马</b>：Γ 只是指数加 n 次，n=1 时两者重合；<b>爱尔兰 = Γ 的形状参数取整数</b>，公式完全一样，只是叫法不同。<br>
+    ③ <b>泊松 ↔ 指数</b>：单位时间次数服从泊松(λ) ⟺ 次数间的等待时间服从指数(1/λ)。均值互为倒数，这是最容易写反的一处。
+  </div>
+</section>
+
+<section id="c1">
+  <h2><em>第 1 章</em>预备知识<small>p.1–13</small></h2>
+  <p class="note">工具章。考试很少单独出题，但特征函数和条件期望是后面各章的计算基础。</p>
+
+  <div class="row"><div class="id">C1-01</div><div class="body">
+    <span class="name">特征函数<span class="tag t-know">理解</span></span>
+    <div class="f"><i>φ</i><sub>X</sub>(<i>t</i>) = <i>E</i>[<i>e</i><sup><i>jt</i>X</sup>] = ∫ <i>e</i><sup><i>jtx</i></sup> <i>f</i>(<i>x</i>)d<i>x</i></div>
+    <div class="why">与分布一一对应；求独立和时乘起来用</div>
+  </div></div>
+
+  <div class="row"><div class="id">C1-02</div><div class="body">
+    <span class="name">母函数<span class="tag t-know">理解</span></span>
+    <div class="f"><i>G</i>(<i>s</i>) = <i>E</i>[<i>s</i><sup>X</sup>] = Σ<sub><i>k</i></sub> <i>p</i><sub><i>k</i></sub><i>s</i><sup><i>k</i></sup>，&nbsp; <i>P</i>(<i>X</i>=<i>k</i>) = <i>G</i><sup>(<i>k</i>)</sup>(0)/<i>k</i>!</div>
+    <div class="why">非负整数值随机变量专用，泊松过程那章会用到</div>
+  </div></div>
+
+  <div class="row"><div class="id">C1-03</div><div class="body">
+    <span class="name">全期望公式<span class="tag t-must">必背</span></span>
+    <div class="f"><i>E</i>[<i>X</i>] = <i>E</i>[<i>E</i>[<i>X</i> | <i>Y</i>]]</div>
+  </div></div>
+
+  <div class="row"><div class="id">C1-04</div><div class="body">
+    <span class="name">全方差公式<span class="tag t-must">必背</span><span class="tag t-trap">易错</span></span>
+    <div class="f"><i>D</i>[<i>X</i>] = <i>E</i>[<i>D</i>[<i>X</i> | <i>Y</i>]] + <i>D</i>[<i>E</i>[<i>X</i> | <i>Y</i>]]</div>
+    <div class="why">两项都非负，所以 <i>D</i>[<i>X</i>] ≥ <i>D</i>[<i>E</i>[<i>X</i>|<i>Y</i>]]；复合泊松的方差就是从这里出来的</div>
+  </div></div>
+
+  <div class="row"><div class="id">C1-05</div><div class="body">
+    <span class="name"><i>n</i> 维正态分布<span class="tag t-know">理解</span></span>
+    <div class="f"><i>f</i>(<b>x</b>) = (2π)<sup>−<i>n</i>/2</sup>|<b>C</b>|<sup>−1/2</sup> exp{−½(<b>x</b>−<b>μ</b>)<sup>T</sup><b>C</b><sup>−1</sup>(<b>x</b>−<b>μ</b>)}</div>
+    <div class="why"><b>C</b> 为协方差矩阵；正态过程只需看均值函数和协方差函数</div>
+  </div></div>
+</section>
+
+<section id="c2">
+  <h2><em>第 2 章</em>随机过程的概念与基本类型<small>p.14–25</small></h2>
+  <p class="note">定义章。考点集中在五个数字特征的记号与相互关系，以及「独立增量 / 正交增量」的区别。</p>
+
+  <div class="row"><div class="id">C2-01</div><div class="body">
+    <span class="name">有限维分布函数</span>
+    <div class="f"><i>F</i><sub><i>t</i>1…<i>t</i>n</sub>(<i>x</i><sub>1</sub>,…,<i>x</i><sub><i>n</i></sub>) = <i>P</i>{<i>X</i>(<i>t</i><sub>1</sub>) ≤ <i>x</i><sub>1</sub>, …, <i>X</i>(<i>t</i><sub><i>n</i></sub>) ≤ <i>x</i><sub><i>n</i></sub>}</div>
+    <div class="why">满足对称性与相容性；柯尔莫哥洛夫存在定理保证过程存在</div>
+  </div></div>
+
+  <div class="row"><div class="id">C2-02</div><div class="body">
+    <span class="name">均值函数<span class="tag t-must">必背</span></span>
+    <div class="f"><i>m</i><sub>X</sub>(<i>t</i>) = <i>E</i>[<i>X</i>(<i>t</i>)], &nbsp; <i>t</i> ∈ <i>T</i></div>
+  </div></div>
+
+  <div class="row"><div class="id">C2-03</div><div class="body">
+    <span class="name">方差函数<span class="tag t-must">必背</span></span>
+    <div class="f"><i>D</i><sub>X</sub>(<i>t</i>) = <i>B</i><sub>X</sub>(<i>t</i>,<i>t</i>) = <i>E</i>[<i>X</i>(<i>t</i>) − <i>m</i><sub>X</sub>(<i>t</i>)]<sup>2</sup></div>
+  </div></div>
+
+  <div class="row"><div class="id">C2-04</div><div class="body">
+    <span class="name">相关函数<span class="tag t-must">必背</span></span>
+    <div class="f"><i>R</i><sub>X</sub>(<i>s</i>,<i>t</i>) = <i>E</i>[<i>X</i>(<i>s</i>)<i>X</i>(<i>t</i>)]</div>
+  </div></div>
+
+  <div class="row"><div class="id">C2-05</div><div class="body">
+    <span class="name">协方差函数<span class="tag t-must">必背</span></span>
+    <div class="f"><i>B</i><sub>X</sub>(<i>s</i>,<i>t</i>) = <i>E</i>{[<i>X</i>(<i>s</i>) − <i>m</i><sub>X</sub>(<i>s</i>)][<i>X</i>(<i>t</i>) − <i>m</i><sub>X</sub>(<i>t</i>)]}</div>
+  </div></div>
+
+  <div class="row"><div class="id">C2-06</div><div class="body">
+    <span class="name">两者的关系<span class="tag t-must">必背</span><span class="tag t-trap">易错</span></span>
+    <div class="f"><i>B</i><sub>X</sub>(<i>s</i>,<i>t</i>) = <i>R</i><sub>X</sub>(<i>s</i>,<i>t</i>) − <i>m</i><sub>X</sub>(<i>s</i>)<i>m</i><sub>X</sub>(<i>t</i>)</div>
+    <div class="why">原书式 (2.3)；均值恒为 0 时两者相等，这一条常被漏写</div>
+  </div></div>
+
+  <div class="row"><div class="id">C2-07</div><div class="body">
+    <span class="name">独立增量过程</span>
+    <div class="f">对任意 <i>t</i><sub>1</sub>&lt;<i>t</i><sub>2</sub>&lt;…&lt;<i>t</i><sub><i>n</i></sub>，增量 <i>X</i>(<i>t</i><sub><i>k</i></sub>)−<i>X</i>(<i>t</i><sub><i>k</i>−1</sub>) 相互独立</div>
+  </div></div>
+
+  <div class="row"><div class="id">C2-08</div><div class="body">
+    <span class="name">正交增量过程</span>
+    <div class="f"><i>E</i>[(<i>X</i>(<i>t</i><sub>2</sub>)−<i>X</i>(<i>t</i><sub>1</sub>))(<i>X</i>(<i>t</i><sub>4</sub>)−<i>X</i>(<i>t</i><sub>3</sub>))] = 0，&nbsp; <i>t</i><sub>1</sub>&lt;<i>t</i><sub>2</sub> ≤ <i>t</i><sub>3</sub>&lt;<i>t</i><sub>4</sub></div>
+    <div class="why">独立一定正交，正交不一定独立（正态过程除外）</div>
+  </div></div>
+
+  <div class="row"><div class="id">C2-09</div><div class="body">
+    <span class="name">维纳过程（布朗运动）</span>
+    <div class="f"><i>E</i>[<i>W</i>(<i>t</i>)] = 0, &nbsp; <i>D</i>[<i>W</i>(<i>t</i>)] = <i>σ</i><sup>2</sup><i>t</i>, &nbsp; <i>R</i><sub>W</sub>(<i>s</i>,<i>t</i>) = <i>σ</i><sup>2</sup>min(<i>s</i>,<i>t</i>)</div>
+    <div class="why">标准维纳过程取 σ²=1；正态过程 + 独立增量 + 平稳增量的唯一解</div>
+  </div></div>
+</section>
+
+<section id="c3">
+  <h2><em>第 3 章</em>泊松过程<small>p.26–40</small></h2>
+  <p class="note">全书第一个大题来源。分布律、时间间隔、等待时间、条件分布、复合泊松，五件套几乎必考其中两件。</p>
+
+  <div class="row"><div class="id">C3-01</div><div class="body">
+    <span class="name">泊松过程的定义条件<span class="tag t-must">必背</span></span>
+    <div class="f"><i>P</i>{<i>N</i>(<i>t</i>+<i>h</i>)−<i>N</i>(<i>t</i>) = 1} = <i>λh</i> + <i>o</i>(<i>h</i>)，&nbsp; <i>P</i>{<i>N</i>(<i>t</i>+<i>h</i>)−<i>N</i>(<i>t</i>) ≥ 2} = <i>o</i>(<i>h</i>)</div>
+    <div class="why">外加 N(0)=0、独立增量、平稳增量</div>
+  </div></div>
+
+  <div class="row"><div class="id">C3-02</div><div class="body">
+    <span class="name">分布律<span class="tag t-must">必背</span></span>
+    <div class="f"><i>P</i><sub><i>n</i></sub>(<i>t</i>) = <i>P</i>{<i>N</i>(<i>t</i>) = <i>n</i>} = <i>e</i><sup>−<i>λt</i></sup>(<i>λt</i>)<sup><i>n</i></sup>/<i>n</i>!，&nbsp; <i>n</i> = 0,1,2,…</div>
+  </div></div>
+
+  <div class="row"><div class="id">C3-03</div><div class="body">
+    <span class="name">数字特征<span class="tag t-must">必背</span></span>
+    <div class="f"><i>E</i>[<i>N</i>(<i>t</i>)] = <i>λt</i>，&nbsp; <i>D</i>[<i>N</i>(<i>t</i>)] = <i>λt</i>，&nbsp; <i>R</i><sub>N</sub>(<i>s</i>,<i>t</i>) = <i>λ</i><sup>2</sup><i>st</i> + <i>λ</i>min(<i>s</i>,<i>t</i>)</div>
+  </div></div>
+
+  <div class="row"><div class="id">C3-04</div><div class="body">
+    <span class="name">时间间隔 <i>T</i><sub><i>n</i></sub> ~ Exp(λ)<span class="tag t-must">必背</span><span class="tag t-trap">易错</span></span>
+    <div class="f"><i>f</i><sub><i>T</i>n</sub>(<i>t</i>) = <i>λe</i><sup>−<i>λt</i></sup>&nbsp;(<i>t</i> ≥ 0)，&nbsp; <i>E</i>[<i>T</i><sub><i>n</i></sub>] = 1/<i>λ</i>，&nbsp; <i>D</i>[<i>T</i><sub><i>n</i></sub>] = 1/<i>λ</i><sup>2</sup></div>
+    <div class="why">各 <i>T</i><sub><i>n</i></sub> 独立同分布。本书 <b>T</b> 是间隔、<b>W</b> 是到达时刻，与不少参考书正好反过来，抄题时先看题里怎么定义</div>
+  </div></div>
+
+  <div class="row"><div class="id">C3-05</div><div class="body">
+    <span class="name">到达时刻 <i>W</i><sub><i>n</i></sub> ~ Γ(n,λ)（爱尔兰分布）<span class="tag t-must">必背</span></span>
+    <div class="f"><i>W</i><sub><i>n</i></sub> = <i>T</i><sub>1</sub> + … + <i>T</i><sub><i>n</i></sub>：&nbsp; <i>f</i><sub><i>W</i>n</sub>(<i>t</i>) = <i>λe</i><sup>−<i>λt</i></sup>(<i>λt</i>)<sup><i>n</i>−1</sup>/(<i>n</i>−1)!，&nbsp; <i>t</i> ≥ 0</div>
+    <div class="f"><i>E</i>[<i>W</i><sub><i>n</i></sub>] = <i>n</i>/<i>λ</i>，&nbsp; <i>D</i>[<i>W</i><sub><i>n</i></sub>] = <i>n</i>/<i>λ</i><sup>2</sup></div>
+    <div class="why">原书定理 3.3，式 (3.7) 即「爱尔兰分布」：n 个独立同分布指数随机变量之和。n=1 时退化为指数分布</div>
+  </div></div>
+
+  <div class="row"><div class="id">C3-06</div><div class="body">
+    <span class="name">到达时刻的条件分布<span class="tag t-must">必背</span><span class="tag t-trap">易错</span></span>
+    <div class="f"><i>f</i>(<i>s</i><sub>1</sub>,…,<i>s</i><sub><i>n</i></sub> | <i>N</i>(<i>t</i>)=<i>n</i>) = <i>n</i>!/<i>t</i><sup><i>n</i></sup>，&nbsp; 0&lt;<i>s</i><sub>1</sub>&lt;…&lt;<i>s</i><sub><i>n</i></sub>&lt;<i>t</i></div>
+    <div class="why">等价于 n 个独立 U(0,t) 的次序统计量；求「已知共到 n 次，求某次落在某区间的概率」全靠这条</div>
+  </div></div>
+
+  <div class="row"><div class="id">C3-07</div><div class="body">
+    <span class="name">非齐次泊松 · 强度函数</span>
+    <div class="f"><i>m</i>(<i>t</i>) = ∫<sub>0</sub><sup><i>t</i></sup> <i>λ</i>(<i>s</i>)d<i>s</i></div>
+    <div class="why">m(t) 叫累积强度函数，E[N(t)] = m(t)</div>
+  </div></div>
+
+  <div class="row"><div class="id">C3-08</div><div class="body">
+    <span class="name">非齐次泊松 · 分布<span class="tag t-must">必背</span></span>
+    <div class="f"><i>P</i>{<i>N</i>(<i>t</i>)−<i>N</i>(<i>s</i>)=<i>k</i>} = <i>e</i><sup>−[<i>m</i>(<i>t</i>)−<i>m</i>(<i>s</i>)]</sup>[<i>m</i>(<i>t</i>)−<i>m</i>(<i>s</i>)]<sup><i>k</i></sup>/<i>k</i>!</div>
+    <div class="why">把 λt 换成强度增量即可，形式完全一样</div>
+  </div></div>
+
+  <div class="row"><div class="id">C3-09</div><div class="body">
+    <span class="name">复合泊松 · 均值<span class="tag t-must">必背</span></span>
+    <div class="f"><i>S</i>(<i>t</i>) = Σ<sub><i>i</i>=1</sub><sup><i>N</i>(<i>t</i>)</sup> <i>Y</i><sub><i>i</i></sub>，&nbsp; <i>E</i>[<i>S</i>] = <i>λt</i>·<i>E</i>[<i>Y</i>]</div>
+  </div></div>
+
+  <div class="row"><div class="id">C3-10</div><div class="body">
+    <span class="name">复合泊松 · 方差<span class="tag t-must">必背</span><span class="tag t-trap">易错</span></span>
+    <div class="f"><i>D</i>[<i>S</i>] = <i>λt</i>·<i>E</i>[<i>Y</i><sup>2</sup>] = <i>λt</i>(<i>D</i>[<i>Y</i>] + (<i>E</i>[<i>Y</i>])<sup>2</sup>)</div>
+    <div class="why">不是 λt·D[Y]。少算的那 λt(E[Y])² 就是「项数本身在抖」贡献的</div>
+  </div></div>
+
+  <div class="row"><div class="id">C3-11</div><div class="body">
+    <span class="name">可加性</span>
+    <div class="f"><i>X</i><sub>1</sub>(<i>t</i>) ~ P(<i>λ</i><sub>1</sub>)、<i>X</i><sub>2</sub>(<i>t</i>) ~ P(<i>λ</i><sub>2</sub>) 独立 ⟹ <i>X</i><sub>1</sub>+<i>X</i><sub>2</sub> ~ P(<i>λ</i><sub>1</sub>+<i>λ</i><sub>2</sub>)</div>
+  </div></div>
+</section>
+
+<section id="c4">
+  <h2><em>第 4 章</em>马尔可夫链<small>p.41–70</small></h2>
+  <p class="note">第二大题来源。C-K 方程、常返判别、平稳分布三大块，计算题通常是「写出转移矩阵 → 求 n 步转移 → 求平稳分布」。</p>
+
+  <div class="row"><div class="id">C4-01</div><div class="body">
+    <span class="name">马尔可夫性<span class="tag t-must">必背</span></span>
+    <div class="f"><i>P</i>{<i>X</i><sub><i>n</i>+1</sub>=<i>j</i> | <i>X</i><sub><i>n</i></sub>=<i>i</i>, <i>X</i><sub><i>n</i>−1</sub>,…,<i>X</i><sub>0</sub>} = <i>P</i>{<i>X</i><sub><i>n</i>+1</sub>=<i>j</i> | <i>X</i><sub><i>n</i></sub>=<i>i</i>}</div>
+    <div class="why">无后效性：已知现在，将来与过去无关</div>
+  </div></div>
+
+  <div class="row"><div class="id">C4-02</div><div class="body">
+    <span class="name">一步转移概率与矩阵</span>
+    <div class="f"><i>p</i><sub><i>ij</i></sub> = <i>P</i>{<i>X</i><sub><i>n</i>+1</sub>=<i>j</i> | <i>X</i><sub><i>n</i></sub>=<i>i</i>}，&nbsp; <b>P</b> = (<i>p</i><sub><i>ij</i></sub>)，每行和为 1</div>
+  </div></div>
+
+  <div class="row"><div class="id">C4-03</div><div class="body">
+    <span class="name">C-K 方程<span class="tag t-must">必背</span></span>
+    <div class="f"><i>p</i><sub><i>ij</i></sub><sup>(<i>m</i>+<i>n</i>)</sup> = Σ<sub><i>k</i></sub> <i>p</i><sub><i>ik</i></sub><sup>(<i>m</i>)</sup><i>p</i><sub><i>kj</i></sub><sup>(<i>n</i>)</sup>，&nbsp; 矩阵写法 <b>P</b><sup>(<i>n</i>)</sup> = <b>P</b><sup><i>n</i></sup></div>
+    <div class="why">求 n 步转移矩阵的标准手段：把 P 对角化或用归纳</div>
+  </div></div>
+
+  <div class="row"><div class="id">C4-04</div><div class="body">
+    <span class="name">绝对分布<span class="tag t-must">必背</span></span>
+    <div class="f"><i>π</i>(<i>n</i>) = <i>π</i>(0)<b>P</b><sup><i>n</i></sup>，&nbsp; <i>p</i><sub><i>j</i></sub><sup>(<i>n</i>)</sup> = Σ<sub><i>i</i></sub> <i>p</i><sub><i>i</i></sub>(0)<i>p</i><sub><i>ij</i></sub><sup>(<i>n</i>)</sup></div>
+  </div></div>
+
+  <div class="row"><div class="id">C4-05</div><div class="body">
+    <span class="name">首达概率</span>
+    <div class="f"><i>f</i><sub><i>ij</i></sub><sup>(<i>n</i>)</sup> = <i>P</i>{<i>X</i><sub><i>n</i></sub>=<i>j</i>, <i>X</i><sub><i>k</i></sub>≠<i>j</i>(1≤<i>k</i>≤<i>n</i>−1) | <i>X</i><sub>0</sub>=<i>i</i>}，&nbsp; <i>f</i><sub><i>ij</i></sub> = Σ<sub><i>n</i></sub> <i>f</i><sub><i>ij</i></sub><sup>(<i>n</i>)</sup></div>
+  </div></div>
+
+  <div class="row"><div class="id">C4-06</div><div class="body">
+    <span class="name">常返与瞬过<span class="tag t-must">必背</span></span>
+    <div class="f"><i>f</i><sub><i>ii</i></sub> = 1 ⟹ 常返；&nbsp; <i>f</i><sub><i>ii</i></sub> &lt; 1 ⟹ 瞬过</div>
+  </div></div>
+
+  <div class="row"><div class="id">C4-07</div><div class="body">
+    <span class="name">常返判别法<span class="tag t-must">必背</span></span>
+    <div class="f"><i>i</i> 常返 ⟺ Σ<sub><i>n</i>=1</sub><sup>∞</sup> <i>p</i><sub><i>ii</i></sub><sup>(<i>n</i>)</sup> = ∞；&nbsp; 瞬过 ⟺ Σ <i>p</i><sub><i>ii</i></sub><sup>(<i>n</i>)</sup> &lt; ∞</div>
+    <div class="why">判别题就用这一条，比算 f<sub>ii</sub> 省事</div>
+  </div></div>
+
+  <div class="row"><div class="id">C4-08</div><div class="body">
+    <span class="name">平均返回时间</span>
+    <div class="f"><i>μ</i><sub><i>i</i></sub> = Σ<sub><i>n</i></sub> <i>n</i>·<i>f</i><sub><i>ii</i></sub><sup>(<i>n</i>)</sup>；&nbsp; <i>μ</i><sub><i>i</i></sub>&lt;∞ 正常返，<i>μ</i><sub><i>i</i></sub>=∞ 零常返</div>
+  </div></div>
+
+  <div class="row"><div class="id">C4-09</div><div class="body">
+    <span class="name">周期</span>
+    <div class="f"><i>d</i><sub><i>i</i></sub> = gcd{<i>n</i> ≥ 1 : <i>p</i><sub><i>ii</i></sub><sup>(<i>n</i>)</sup> &gt; 0}；&nbsp; <i>d</i><sub><i>i</i></sub>=1 为非周期</div>
+  </div></div>
+
+  <div class="row"><div class="id">C4-10</div><div class="body">
+    <span class="name">互达与不可约</span>
+    <div class="f"><i>i</i>↔<i>j</i>：∃<i>n</i>,<i>m</i> 使 <i>p</i><sub><i>ij</i></sub><sup>(<i>n</i>)</sup>&gt;0 且 <i>p</i><sub><i>ji</i></sub><sup>(<i>m</i>)</sup>&gt;0；全空间互达即不可约</div>
+  </div></div>
+
+  <div class="row"><div class="id">C4-11</div><div class="body">
+    <span class="name">平稳分布<span class="tag t-must">必背</span></span>
+    <div class="f"><i>π</i> = <i>π</i><b>P</b>，&nbsp; Σ<sub><i>i</i></sub> <i>π</i><sub><i>i</i></sub> = 1，&nbsp; <i>π</i><sub><i>i</i></sub> ≥ 0</div>
+    <div class="why">解线性方程组 (πP=π 去掉一行、补上行和为 1) 是标准解法</div>
+  </div></div>
+
+  <div class="row"><div class="id">C4-12</div><div class="body">
+    <span class="name">平稳分布存在唯一<span class="tag t-must">必背</span></span>
+    <div class="f">不可约 + 正常返 ⟹ 平稳分布存在且唯一，&nbsp; <i>π</i><sub><i>j</i></sub> = 1/<i>μ</i><sub><i>j</i></sub></div>
+    <div class="why">有限状态 + 不可约 ⟹ 一定是正常返，所以有限链必有唯一平稳分布</div>
+  </div></div>
+
+  <div class="row"><div class="id">C4-13</div><div class="body">
+    <span class="name">极限分布<span class="tag t-must">必背</span><span class="tag t-trap">易错</span></span>
+    <div class="f">不可约 + 非周期 + 正常返 ⟹ lim<sub><i>n</i>→∞</sub> <i>p</i><sub><i>ij</i></sub><sup>(<i>n</i>)</sup> = <i>π</i><sub><i>j</i></sub>（与 <i>i</i> 无关）</div>
+    <div class="why">周期链不收敛，但平稳分布照样存在——这是最容易混的一对概念</div>
+  </div></div>
+
+  <div class="row"><div class="id">C4-14</div><div class="body">
+    <span class="name">状态的等价类</span>
+    <div class="f">常返性与周期性都是类性质，同一类中所有状态共享</div>
+    <div class="why">所以只需判一个代表性状态</div>
+  </div></div>
+</section>
+
+<section id="c5">
+  <h2><em>第 5 章</em>连续时间的马尔可夫链<small>p.71–85</small></h2>
+  <p class="note">重点是 Q 矩阵的构造、柯尔莫哥洛夫两个方程的方向、生灭过程的平稳分布。</p>
+
+  <div class="row"><div class="id">C5-01</div><div class="body">
+    <span class="name">转移概率（齐次）</span>
+    <div class="f"><i>P</i><sub><i>ij</i></sub>(<i>t</i>) = <i>P</i>{<i>X</i>(<i>s</i>+<i>t</i>)=<i>j</i> | <i>X</i>(<i>s</i>)=<i>i</i>}，&nbsp; <i>P</i><sub><i>ij</i></sub>(0) = <i>δ</i><sub><i>ij</i></sub></div>
+  </div></div>
+
+  <div class="row"><div class="id">C5-02</div><div class="body">
+    <span class="name">C-K 方程</span>
+    <div class="f"><i>P</i><sub><i>ij</i></sub>(<i>s</i>+<i>t</i>) = Σ<sub><i>k</i></sub> <i>P</i><sub><i>ik</i></sub>(<i>s</i>)<i>P</i><sub><i>kj</i></sub>(<i>t</i>)，&nbsp; 即 <b>P</b>(<i>s</i>+<i>t</i>) = <b>P</b>(<i>s</i>)<b>P</b>(<i>t</i>)</div>
+  </div></div>
+
+  <div class="row"><div class="id">C5-03</div><div class="body">
+    <span class="name">Q 矩阵（速率矩阵）<span class="tag t-must">必背</span></span>
+    <div class="f"><i>q</i><sub><i>ij</i></sub> = lim<sub><i>t</i>→0</sub> [<i>P</i><sub><i>ij</i></sub>(<i>t</i>) − <i>δ</i><sub><i>ij</i></sub>]/<i>t</i>，&nbsp; <i>q</i><sub><i>i</i></sub> = −<i>q</i><sub><i>ii</i></sub>，&nbsp; 每行和为 0</div>
+  </div></div>
+
+  <div class="row"><div class="id">C5-04</div><div class="body">
+    <span class="name">柯尔莫哥洛夫向后方程<span class="tag t-must">必背</span><span class="tag t-trap">易错</span></span>
+    <div class="f"><i>p</i><sub><i>ij</i></sub>′(<i>t</i>) = −<i>q</i><sub><i>i</i></sub><i>p</i><sub><i>ij</i></sub>(<i>t</i>) + Σ<sub><i>k</i>≠<i>i</i></sub> <i>q</i><sub><i>ik</i></sub><i>p</i><sub><i>kj</i></sub>(<i>t</i>)，&nbsp; 矩阵：<b>P</b>′(<i>t</i>) = <b>Q</b><b>P</b>(<i>t</i>)</div>
+    <div class="why">Q 左乘；「向后」指对起始时刻做微分</div>
+  </div></div>
+
+  <div class="row"><div class="id">C5-05</div><div class="body">
+    <span class="name">柯尔莫哥洛夫向前方程<span class="tag t-must">必背</span><span class="tag t-trap">易错</span></span>
+    <div class="f"><i>p</i><sub><i>ij</i></sub>′(<i>t</i>) = −<i>p</i><sub><i>ij</i></sub>(<i>t</i>)<i>q</i><sub><i>j</i></sub> + Σ<sub><i>k</i>≠<i>j</i></sub> <i>p</i><sub><i>ik</i></sub>(<i>t</i>)<i>q</i><sub><i>kj</i></sub>，&nbsp; 矩阵：<b>P</b>′(<i>t</i>) = <b>P</b>(<i>t</i>)<b>Q</b></div>
+    <div class="why">Q 右乘；写反了整题白做</div>
+  </div></div>
+
+  <div class="row"><div class="id">C5-06</div><div class="body">
+    <span class="name">平稳分布<span class="tag t-must">必背</span></span>
+    <div class="f"><i>π</i><b>Q</b> = <b>0</b>，&nbsp; Σ<sub><i>i</i></sub> <i>π</i><sub><i>i</i></sub> = 1</div>
+    <div class="why">与离散情形的 πP=π 对应，只是把 P 换成 Q、方程右端换成 0</div>
+  </div></div>
+
+  <div class="row"><div class="id">C5-07</div><div class="body">
+    <span class="name">生灭过程的 Q</span>
+    <div class="f"><i>q</i><sub><i>i</i>,<i>i</i>+1</sub> = <i>λ</i><sub><i>i</i></sub>，&nbsp; <i>q</i><sub><i>i</i>,<i>i</i>−1</sub> = <i>μ</i><sub><i>i</i></sub>，&nbsp; <i>q</i><sub><i>ii</i></sub> = −(<i>λ</i><sub><i>i</i></sub>+<i>μ</i><sub><i>i</i></sub>)</div>
+  </div></div>
+
+  <div class="row"><div class="id">C5-08</div><div class="body">
+    <span class="name">生灭过程平稳分布<span class="tag t-must">必背</span></span>
+    <div class="f">细平衡 <i>π</i><sub><i>k</i></sub><i>λ</i><sub><i>k</i></sub> = <i>π</i><sub><i>k</i>+1</sub><i>μ</i><sub><i>k</i>+1</sub> ⟹ <i>π</i><sub><i>k</i></sub> = <i>π</i><sub>0</sub>·Π<sub><i>i</i>=0</sub><sup><i>k</i>−1</sup>(<i>λ</i><sub><i>i</i></sub>/<i>μ</i><sub><i>i</i>+1</sub>)</div>
+    <div class="why">π<sub>0</sub> 由归一化确定；M/M/1 取 λ<sub>i</sub>=λ、μ<sub>i</sub>=μ 即得 π<sub>k</sub>=(1−ρ)ρ<sup>k</sup></div>
+  </div></div>
+
+  <div class="row"><div class="id">C5-09</div><div class="body">
+    <span class="name">泊松过程是生灭过程的特例</span>
+    <div class="f"><i>λ</i><sub><i>i</i></sub> = <i>λ</i>，&nbsp; <i>μ</i><sub><i>i</i></sub> = 0</div>
+    <div class="why">所以泊松过程的状态全是瞬过（只增不减），不存在平稳分布</div>
+  </div></div>
+</section>
+
+<section id="c6">
+  <h2><em>第 6 章</em>平稳随机过程<small>p.86–107</small></h2>
+  <p class="note">概念题为主。相关函数的四条性质、均方连续/导数/积分的判别条件要背。</p>
+
+  <div class="row"><div class="id">C6-01</div><div class="body">
+    <span class="name">严平稳</span>
+    <div class="f"><i>F</i><sub><i>t</i>1+<i>c</i>,…,<i>t</i>n+<i>c</i></sub>(<i>x</i><sub>1</sub>,…,<i>x</i><sub><i>n</i></sub>) = <i>F</i><sub><i>t</i>1,…,<i>t</i>n</sub>(<i>x</i><sub>1</sub>,…,<i>x</i><sub><i>n</i></sub>)</div>
+    <div class="why">有限维分布对时间平移不变</div>
+  </div></div>
+
+  <div class="row"><div class="id">C6-02</div><div class="body">
+    <span class="name">宽平稳（弱平稳）<span class="tag t-must">必背</span></span>
+    <div class="f"><i>m</i><sub>X</sub>(<i>t</i>) = <i>m</i><sub>X</sub>（常数），&nbsp; <i>R</i><sub>X</sub>(<i>s</i>,<i>t</i>) = <i>R</i><sub>X</sub>(<i>t</i>−<i>s</i>) 只与时间差有关</div>
+    <div class="why">二阶矩过程才有宽平稳之说；严平稳 + 二阶矩存在 ⟹ 宽平稳，反之不然（正态过程例外）</div>
+  </div></div>
+
+  <div class="row"><div class="id">C6-03</div><div class="body">
+    <span class="name">相关函数性质 ①<span class="tag t-must">必背</span></span>
+    <div class="f"><i>R</i><sub>X</sub>(0) = <i>E</i>[<i>X</i><sup>2</sup>(<i>t</i>)] ≥ 0</div>
+  </div></div>
+
+  <div class="row"><div class="id">C6-04</div><div class="body">
+    <span class="name">相关函数性质 ②<span class="tag t-must">必背</span></span>
+    <div class="f"><i>R</i><sub>X</sub>(−<i>τ</i>) = <i>R</i><sub>X</sub>(<i>τ</i>)（偶函数）</div>
+  </div></div>
+
+  <div class="row"><div class="id">C6-05</div><div class="body">
+    <span class="name">相关函数性质 ③<span class="tag t-must">必背</span></span>
+    <div class="f">|<i>R</i><sub>X</sub>(<i>τ</i>)| ≤ <i>R</i><sub>X</sub>(0)</div>
+  </div></div>
+
+  <div class="row"><div class="id">C6-06</div><div class="body">
+    <span class="name">相关函数性质 ④</span>
+    <div class="f"><i>R</i><sub>X</sub>(<i>τ</i>) 非负定：Σ<sub><i>i</i></sub>Σ<sub><i>j</i></sub> <i>a</i><sub><i>i</i></sub><i>a</i><sub><i>j</i></sub><i>R</i><sub>X</sub>(<i>t</i><sub><i>i</i></sub>−<i>t</i><sub><i>j</i></sub>) ≥ 0</div>
+    <div class="why">这条保证谱密度非负</div>
+  </div></div>
+
+  <div class="row"><div class="id">C6-07</div><div class="body">
+    <span class="name">均方连续判别<span class="tag t-must">必背</span></span>
+    <div class="f"><i>R</i><sub>X</sub>(<i>τ</i>) 在 <i>τ</i>=0 处连续 ⟺ <i>X</i>(<i>t</i>) 均方连续 ⟹ <i>R</i><sub>X</sub>(<i>τ</i>) 处处连续</div>
+  </div></div>
+
+  <div class="row"><div class="id">C6-08</div><div class="body">
+    <span class="name">均方导数存在条件</span>
+    <div class="f"><i>R</i><sub>X</sub>″(0) 存在 ⟺ <i>X</i>′(<i>t</i>) 均方存在；此时 <i>R</i><sub>X′</sub>(<i>τ</i>) = −<i>R</i><sub>X</sub>″(<i>τ</i>)</div>
+  </div></div>
+
+  <div class="row"><div class="id">C6-09</div><div class="body">
+    <span class="name">均方积分</span>
+    <div class="f"><i>Y</i>(<i>t</i>) = ∫<sub>0</sub><sup><i>t</i></sup><i>X</i>(<i>s</i>)d<i>s</i>，&nbsp; <i>E</i>[<i>Y</i>(<i>t</i>)] = ∫<sub>0</sub><sup><i>t</i></sup><i>m</i><sub>X</sub>d<i>s</i> = <i>m</i><sub>X</sub><i>t</i></div>
+  </div></div>
+
+  <div class="row"><div class="id">C6-10</div><div class="body">
+    <span class="name">各态历经（遍历性）<span class="tag t-must">必背</span></span>
+    <div class="f">⟨<i>X</i>(<i>t</i>)⟩ = lim<sub><i>T</i>→∞</sub>(1/2<i>T</i>)∫<sub>−<i>T</i></sub><sup><i>T</i></sup><i>X</i>(<i>t</i>)d<i>t</i> = <i>m</i><sub>X</sub>（均方意义）</div>
+    <div class="why">时间平均 = 统计平均；满足时可用一条样本轨道估计统计量</div>
+  </div></div>
+
+  <div class="row"><div class="id">C6-11</div><div class="body">
+    <span class="name">均值各态历经的充要条件</span>
+    <div class="f">lim<sub><i>T</i>→∞</sub>(1/2<i>T</i>)∫<sub>−2<i>T</i></sub><sup>2<i>T</i></sup>(1−|<i>τ</i>|/2<i>T</i>)<i>B</i><sub>X</sub>(<i>τ</i>)d<i>τ</i> = 0</div>
+    <div class="why">推论：<i>R</i><sub>X</sub>(<i>τ</i>)→0（τ→∞）时均值必各态历经</div>
+  </div></div>
+</section>
+
+<section id="c7">
+  <h2><em>第 7 章</em>平稳过程的谱分析<small>p.108–130</small></h2>
+  <p class="note">计算题高发区。维纳-辛钦公式和「线性系统输出谱 = |H|²·输入谱」几乎年年考。</p>
+
+  <div class="row"><div class="id">C7-01</div><div class="body">
+    <span class="name">谱密度（维纳-辛钦）<span class="tag t-must">必背</span></span>
+    <div class="f"><i>S</i><sub>X</sub>(<i>ω</i>) = ∫<sub>−∞</sub><sup>∞</sup> <i>R</i><sub>X</sub>(<i>τ</i>)<i>e</i><sup>−<i>jωτ</i></sup>d<i>τ</i></div>
+  </div></div>
+
+  <div class="row"><div class="id">C7-02</div><div class="body">
+    <span class="name">逆变换<span class="tag t-must">必背</span></span>
+    <div class="f"><i>R</i><sub>X</sub>(<i>τ</i>) = (1/2<i>π</i>)∫<sub>−∞</sub><sup>∞</sup> <i>S</i><sub>X</sub>(<i>ω</i>)<i>e</i><sup><i>jωτ</i></sup>d<i>ω</i></div>
+  </div></div>
+
+  <div class="row"><div class="id">C7-03</div><div class="body">
+    <span class="name">平均功率<span class="tag t-must">必背</span></span>
+    <div class="f"><i>R</i><sub>X</sub>(0) = <i>E</i>[<i>X</i><sup>2</sup>(<i>t</i>)] = (1/2<i>π</i>)∫<sub>−∞</sub><sup>∞</sup><i>S</i><sub>X</sub>(<i>ω</i>)d<i>ω</i></div>
+    <div class="why">谱密度曲线下的总面积就是均方值</div>
+  </div></div>
+
+  <div class="row"><div class="id">C7-04</div><div class="body">
+    <span class="name">谱密度的性质<span class="tag t-must">必背</span></span>
+    <div class="f"><i>S</i><sub>X</sub>(<i>ω</i>) 是 <i>ω</i> 的实函数、非负、偶函数</div>
+  </div></div>
+
+  <div class="row"><div class="id">C7-05</div><div class="body">
+    <span class="name">白噪声<span class="tag t-must">必背</span></span>
+    <div class="f"><i>R</i><sub>X</sub>(<i>τ</i>) = <i>σ</i><sup>2</sup><i>δ</i>(<i>τ</i>) ⟺ <i>S</i><sub>X</sub>(<i>ω</i>) = <i>σ</i><sup>2</sup>（常数，全频段等功率）</div>
+  </div></div>
+
+  <div class="row"><div class="id">C7-06</div><div class="body">
+    <span class="name">线性时不变系统的输出谱<span class="tag t-must">必背</span></span>
+    <div class="f"><i>S</i><sub>Y</sub>(<i>ω</i>) = |<i>H</i>(<i>ω</i>)|<sup>2</sup><i>S</i><sub>X</sub>(<i>ω</i>)</div>
+    <div class="why">三步走：求 H(ω) → 取模平方 → 乘输入谱</div>
+  </div></div>
+
+  <div class="row"><div class="id">C7-07</div><div class="body">
+    <span class="name">线性系统输出的均值</span>
+    <div class="f"><i>m</i><sub>Y</sub> = <i>m</i><sub>X</sub>·<i>H</i>(0)</div>
+    <div class="why">H(0) 就是直流增益</div>
+  </div></div>
+
+  <div class="row"><div class="id">C7-08</div><div class="body">
+    <span class="name">输出自相关</span>
+    <div class="f"><i>R</i><sub>Y</sub>(<i>τ</i>) = <i>R</i><sub>X</sub>(<i>τ</i>) ∗ <i>h</i>(<i>τ</i>) ∗ <i>h</i>(−<i>τ</i>)</div>
+    <div class="why">时域卷积 ↔ 频域相乘</div>
+  </div></div>
+
+  <div class="row"><div class="id">C7-09</div><div class="body">
+    <span class="name">互谱密度</span>
+    <div class="f"><i>S</i><sub>XY</sub>(<i>ω</i>) = ∫<sub>−∞</sub><sup>∞</sup> <i>R</i><sub>XY</sub>(<i>τ</i>)<i>e</i><sup>−<i>jωτ</i></sup>d<i>τ</i>，&nbsp; <i>S</i><sub>YX</sub>(<i>ω</i>) = <i>S</i><sub>XY</sub>(−<i>ω</i>)</div>
+  </div></div>
+
+  <div class="row"><div class="id">C7-10</div><div class="body">
+    <span class="name">联合平稳的互相关</span>
+    <div class="f"><i>R</i><sub>XY</sub>(<i>τ</i>) = <i>E</i>[<i>X</i>(<i>t</i>+<i>τ</i>)<i>Y</i>(<i>t</i>)]；&nbsp; <i>R</i><sub>YX</sub>(<i>τ</i>) = <i>R</i><sub>XY</sub>(−<i>τ</i>)</div>
+  </div></div>
+</section>
+
+<section id="c8">
+  <h2><em>第 8 章</em>时间序列分析<small>p.131–162</small></h2>
+  <p class="note">若课程未讲到这一章可直接跳过。若考，重点在 AR/MA 的自相关函数形态、Yule-Walker、AIC 定阶。</p>
+
+  <div class="row"><div class="id">C8-01</div><div class="body">
+    <span class="name">AR(p) 模型</span>
+    <div class="f"><i>X</i><sub><i>t</i></sub> = <i>φ</i><sub>1</sub><i>X</i><sub><i>t</i>−1</sub> + … + <i>φ</i><sub><i>p</i></sub><i>X</i><sub><i>t</i>−<i>p</i></sub> + <i>ε</i><sub><i>t</i></sub></div>
+  </div></div>
+
+  <div class="row"><div class="id">C8-02</div><div class="body">
+    <span class="name">MA(q) 模型</span>
+    <div class="f"><i>X</i><sub><i>t</i></sub> = <i>ε</i><sub><i>t</i></sub> − <i>θ</i><sub>1</sub><i>ε</i><sub><i>t</i>−1</sub> − … − <i>θ</i><sub><i>q</i></sub><i>ε</i><sub><i>t</i>−<i>q</i></sub></div>
+  </div></div>
+
+  <div class="row"><div class="id">C8-03</div><div class="body">
+    <span class="name">ARMA(p,q)</span>
+    <div class="f"><i>X</i><sub><i>t</i></sub> = Σ<sub><i>i</i>=1</sub><sup><i>p</i></sup><i>φ</i><sub><i>i</i></sub><i>X</i><sub><i>t</i>−<i>i</i></sub> + <i>ε</i><sub><i>t</i></sub> − Σ<sub><i>j</i></sub><sup><i>q</i></sup><i>θ</i><sub><i>j</i></sub><i>ε</i><sub><i>t</i>−<i>j</i></sub></div>
+  </div></div>
+
+  <div class="row"><div class="id">C8-04</div><div class="body">
+    <span class="name">自相关函数</span>
+    <div class="f"><i>ρ</i><sub><i>k</i></sub> = <i>R</i><sub><i>k</i></sub>/<i>R</i><sub>0</sub> = <i>γ</i><sub><i>k</i></sub>/<i>γ</i><sub>0</sub>，&nbsp; <i>ρ</i><sub>0</sub> = 1</div>
+  </div></div>
+
+  <div class="row"><div class="id">C8-05</div><div class="body">
+    <span class="name">MA(q) 的自相关截尾<span class="tag t-must">必背</span></span>
+    <div class="f"><i>ρ</i><sub><i>k</i></sub> ≠ 0（<i>k</i> ≤ <i>q</i>），&nbsp; <i>ρ</i><sub><i>k</i></sub> = 0（<i>k</i> &gt; <i>q</i>）</div>
+    <div class="why">「q 步截尾」是识别 MA 阶数的依据</div>
+  </div></div>
+
+  <div class="row"><div class="id">C8-06</div><div class="body">
+    <span class="name">AR(p) 的自相关拖尾<span class="tag t-must">必背</span></span>
+    <div class="f"><i>ρ</i><sub><i>k</i></sub> 按指数或正弦衰减，不截尾；偏相关 <i>φ</i><sub><i>kk</i></sub> 在 <i>k</i>&gt;<i>p</i> 后为 0</div>
+    <div class="why">AR 看偏相关截尾，MA 看自相关截尾——这是最省脑子的记忆法</div>
+  </div></div>
+
+  <div class="row"><div class="id">C8-07</div><div class="body">
+    <span class="name">Yule-Walker 方程<span class="tag t-must">必背</span></span>
+    <div class="f"><i>ρ</i><sub><i>k</i></sub> = <i>φ</i><sub>1</sub><i>ρ</i><sub><i>k</i>−1</sub> + … + <i>φ</i><sub><i>p</i></sub><i>ρ</i><sub><i>k</i>−<i>p</i></sub>，&nbsp; <i>k</i> ≥ 1</div>
+    <div class="why">解这组方程可由 ρ 反求 φ，是 AR 参数估计的基础</div>
+  </div></div>
+
+  <div class="row"><div class="id">C8-08</div><div class="body">
+    <span class="name">AIC 定阶</span>
+    <div class="f">AIC = <i>n</i> ln<i>σ̂</i><sup>2</sup> + 2<i>k</i>，取使 AIC 最小的阶数</div>
+    <div class="why">左项拟合优度，右项惩罚复杂度</div>
+  </div></div>
+
+  <div class="row"><div class="id">C8-09</div><div class="body">
+    <span class="name">ARIMA(p,d,q)</span>
+    <div class="f">对 <i>X</i><sub><i>t</i></sub> 做 <i>d</i> 次差分后为 ARMA(p,q)：&nbsp; ∇<sup><i>d</i></sup><i>X</i><sub><i>t</i></sub> ~ ARMA(<i>p</i>,<i>q</i>)</div>
+  </div></div>
+
+  <div class="row"><div class="id">C8-10</div><div class="body">
+    <span class="name">最小方差预报</span>
+    <div class="f"><i>X̂</i><sub><i>t</i>+<i>l</i></sub> = <i>E</i>[<i>X</i><sub><i>t</i>+<i>l</i></sub> | <i>X</i><sub><i>t</i></sub>,<i>X</i><sub><i>t</i>−1</sub>,…]，预报误差方差 <i>σ</i><sup>2</sup>(<i>l</i>) 随 <i>l</i> 单调增</div>
+  </div></div>
+</section>
+
+<footer>
+  整理依据：刘次华《随机过程》第五版（华中科技大学出版社，2014.8，ISBN 978-7-5680-0338-4）原书目录与正文；
+  页码为原书印刷页码。常用分布表前七行照录原书表 1-1（p.3），后四行（伽马/爱尔兰、负二项、卡方、瑞利）为补充。<br>
+  说明：原书为扫描影印版，本表按章节结构与标准结论整理，公式写法沿用原书记号（<i>m</i><sub>X</sub>、<i>D</i><sub>X</sub>、<i>R</i><sub>X</sub>、<i>B</i><sub>X</sub>；
+  泊松过程的 <b>T</b> 为时间间隔、<b>W</b> 为到达时刻），
+  具体定理编号与例题请以原书为准。
+</footer>
+
+</div>
+</body>
+</html>

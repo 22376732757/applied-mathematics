@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="《最优化基础》全12讲考场层次决策树思维导图：顺着层次分叉选方法、明晰异同点、公式与为什么要这么用。">
+  <title>最优化考场决策树思维导图 · 应用数学</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="opt-mindmap.css">
+  <script defer src="math-render.js"></script>
+  <script defer src="opt-mindmap-data.js"></script>
+  <script defer src="opt-mindmap.js"></script>
+</head>
+<body class="mm-page">
+  <header class="mm-topbar">
+    <div class="mm-bar-row">
+      <div class="mm-brand-group">
+        <a class="mm-back" href="index.html">← 返回应用数学首页</a>
+        <h1 class="mm-title">最优化全 12 讲考场决策树 <small>顺着分叉直达解法</small></h1>
+      </div>
+      <div class="mm-quick-links">
+        <a class="mm-btn" style="text-decoration:none" href="随机过程_刷题清单.html">大题清单</a>
+        <a class="mm-btn" style="text-decoration:none" href="随机过程公式速查表.html">公式与符号</a>
+        <button type="button" class="mm-btn info-btn" id="mm-open-all-cmp">7 组易混异同总表</button>
+        <button type="button" class="mm-btn warn-btn" id="mm-open-symbols">跨章符号红线</button>
+        <button type="button" class="mm-btn" id="mm-print-btn" title="转为纵向清晰树状手册，可另存为 PDF">打印 / 导出 PDF</button>
+      </div>
+    </div>
+
+    <div class="mm-ctrl-bar">
+      <div class="mm-ctrl-group">
+        <span class="mm-ctrl-label">视图密度：</span>
+        <div class="mm-seg" role="group" aria-label="视图密度">
+          <button type="button" data-density="compact">极简骨架</button>
+          <button type="button" data-density="standard" class="active">标准导图</button>
+          <button type="button" data-density="full">深度全展开</button>
+        </div>
+
+        <span class="mm-ctrl-label" style="margin-left:8px">赛道筛选：</span>
+        <div class="mm-seg" role="group" aria-label="分支筛选">
+          <button type="button" data-branch="all" class="active">全部 12 讲</button>
+          <button type="button" data-branch="uncon">仅无约束 (01–07)</button>
+          <button type="button" data-branch="con">仅有约束 (08–12)</button>
+        </div>
+
+        <button type="button" class="mm-btn" id="mm-expand-all">全部展开</button>
+        <button type="button" class="mm-btn" id="mm-collapse-l2">收起叶分支</button>
+      </div>
+
+      <div class="mm-ctrl-group">
+        <label class="mm-search-wrap" title="支持搜索方法名、公式或题干关键词，回车跳下一个">
+          <span class="tiny muted">搜题干/方法</span>
+          <input type="search" id="mm-search-input" placeholder="如：BFGS、柯西点、工作集、g≥0…">
+          <span class="mm-search-count" id="mm-search-count"></span>
+        </label>
+
+        <button type="button" class="mm-btn" id="mm-zoom-out" title="缩小画布">−</button>
+        <span class="mm-zoom-label" id="mm-zoom-label">90%</span>
+        <button type="button" class="mm-btn" id="mm-zoom-in" title="放大画布">+</button>
+        <button type="button" class="mm-btn" id="mm-zoom-reset" title="重置缩放并回到根节点">回根节点</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mm-workspace" id="mm-workspace">
+    <div class="mm-viewport" id="mm-viewport" aria-label="水平分叉决策树画布（可拖拽空白处平移，Ctrl+滚轮缩放）">
+      <div class="mm-zoom-wrap" id="mm-zoom-wrap">
+        <div class="mm-stage" id="mm-stage" data-density="standard">
+          <svg class="mm-svg" id="mm-svg" aria-hidden="true"></svg>
+          <div class="mm-tree-root" id="mm-tree-root"></div>
+        </div>
+      </div>
+
+      <div class="mm-legend">
+        <span><i class="mm-leg-dot" style="background:#214939"></i>总起点</span>
+        <span><i class="mm-leg-dot" style="background:#235943"></i>无约束赛道 (01–07讲)</span>
+        <span><i class="mm-leg-dot" style="background:#244f7a"></i>有约束赛道 (08–12讲)</span>
+        <span>操作提示：点击卡片看“为什么+公式+异同+步骤” · 拖空白处平移 · 点击空白处取消聚焦</span>
+      </div>
+    </div>
+
+    <aside class="mm-drawer" id="mm-drawer" aria-label="方法详情与考场步骤面板"></aside>
+  </div>
+
+  <button type="button" class="mm-drawer-fab" id="mm-drawer-fab" hidden>展开右侧详解面板</button>
+
+  <div class="mm-modal-backdrop" id="mm-modal-backdrop" hidden>
+    <div class="mm-modal" role="dialog" aria-modal="true" aria-labelledby="mm-modal-title">
+      <div class="mm-modal-head">
+        <h2 id="mm-modal-title">易混方法异同对比</h2>
+        <button type="button" class="mm-btn" id="mm-modal-close">关闭 (Esc)</button>
+      </div>
+      <div class="mm-modal-body" id="mm-modal-body"></div>
+    </div>
+  </div>
+</body>
+</html>
